@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Private Collection | Curated Homes</title>
+  <meta name="description" content="A private, curated collection of properties tailored for you." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111827;
+      --card2:#0f172a;
+      --text:#e5e7eb;
+      --muted:#a1a1aa;
+      --line:rgba(255,255,255,0.08);
+      --accent:#d4af37; /* refined gold */
+      --btn:#1f2937;
+      --btn2:#0b1220;
+      --shadow: 0 20px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+      --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(212,175,55,0.10), transparent 55%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(99,102,241,0.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      font-family: var(--sans);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:42px 18px 64px;}
+    header{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(17,24,39,.78), rgba(15,23,42,.55));
+      box-shadow: var(--shadow);
+      padding: 34px 28px;
+      overflow:hidden;
+      position:relative;
+    }
+    header:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(800px 300px at 20% 10%, rgba(212,175,55,.20), transparent 60%),
+                  radial-gradient(700px 280px at 80% 20%, rgba(59,130,246,.12), transparent 60%);
+      pointer-events:none;
+      filter: blur(0px);
+      opacity: .95;
+    }
+    .hero{position:relative; z-index:1;}
+    .kicker{
+      letter-spacing: .14em;
+      text-transform:uppercase;
+      font-size: 12px;
+      color: var(--muted);
+      margin:0 0 10px;
+    }
+    h1{
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(28px, 3.6vw, 44px);
+      margin:0 0 10px;
+    }
+    .sub{
+      color: var(--muted);
+      max-width: 78ch;
+      margin: 0 0 18px;
+      font-size: 15.5px;
+    }
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.20);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(17,24,39,.85), rgba(15,23,42,.65));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .cardHead{
+      padding: 22px 22px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .titleBlock h2{
+      margin:0;
+      font-family: var(--serif);
+      font-weight: 650;
+      font-size: 22px;
+    }
+    .titleBlock .addr{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .price{
+      font-family: var(--serif);
+      color: var(--accent);
+      font-size: 18px;
+      white-space:nowrap;
+      margin-top: 3px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      padding: 0 22px 14px;
+    }
+    .img{
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      overflow:hidden;
+      position:relative;
+      min-height: 180px;
+    }
+    .img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: contrast(1.02) saturate(1.02);
+      transform: scale(1.01);
+    }
+    .img.big{grid-column: span 7;}
+    .img.small{grid-column: span 5;}
+    @media (max-width: 900px){
+      .img.big,.img.small{grid-column: span 12;}
+      .img{min-height: 210px;}
+    }
+
+    .body{
+      padding: 0 22px 22px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px){
+      .body{grid-template-columns: 1fr;}
+    }
+    .highlights{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      padding: 14px 14px 8px;
+    }
+    .highlights h3{
+      margin:0 0 8px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    ul{
+      margin: 0 0 8px;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+    li{margin: 6px 0}
+    .notes{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .notes h3{
+      margin:0 0 8px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .notes p{margin:0; color: var(--muted); font-size: 14.5px;}
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(31,41,55,.55);
+      text-decoration:none;
+      font-size: 14px;
+      color: var(--text);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(31,41,55,.80);
+      border-color: rgba(212,175,55,.35);
+    }
+    .btn.primary{
+      background: rgba(212,175,55,.12);
+      border-color: rgba(212,175,55,.35);
+    }
+
+    footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align:center;
+      padding: 18px 10px 0;
+    }
+    .divider{
+      height:1px;
+      background: var(--line);
+      margin: 18px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="hero">
+        <p class="kicker">Private Collection</p>
+        <h1>Curated Properties for [Client First Name(s)]</h1>
+        <p class="sub">
+          I pulled this short list based on your priorities: location, lifestyle, fit-and-finish, and long-term value.
+          Each property below includes a few key photos, my notes, and direct links for full details.
+        </p>
+
+        <div class="meta">
+          <span class="pill">Prepared by: Noah Blank</span>
+          <span class="pill">Updated: <span id="today"></span></span>
+          <span class="pill">Confidential • Not for redistribution</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <!-- PROPERTY 1 -->
+      <section class="card">
+        <div class="cardHead">
+          <div class="titleBlock">
+            <h2>Property Name / “The [Neighborhood]”</h2>
+            <p class="addr">123 Example St, City, MI 48xxx</p>
+          </div>
+          <div class="price">$X,XXX,XXX</div>
+        </div>
+
+        <div class="gallery">
+          <div class="img big">
+            <img src="https://via.placeholder.com/1200x800?text=Hero+Photo" alt="Property 1 photo 1" />
+          </div>
+          <div class="img small">
+            <img src="https://via.placeholder.com/1200x800?text=Photo+2" alt="Property 1 photo 2" />
+          </div>
+          <div class="img small">
+            <img src="https://via.placeholder.com/1200x800?text=Photo+3" alt="Property 1 photo 3" />
+          </div>
+          <div class="img big">
+            <img src="https://via.placeholder.com/1200x800?text=Photo+4" alt="Property 1 photo 4" />
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="highlights">
+            <h3>Highlights</h3>
+            <ul>
+              <li>Signature feature: e.g., architect-designed kitchen with premium appliances</li>
+              <li>Layout: e.g., main-level primary suite, ideal entertaining flow</li>
+              <li>Setting: e.g., privacy, views, or walkability to [destination]</li>
+              <li>Value angle: e.g., rare lot size / recent high-end renovation</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn primary" href="PASTE_FULL_LISTING_URL_HERE" target="_blank" rel="noopener">View Full Listing</a>
+              <a class="btn" href="PASTE_GOOGLE_MAPS_URL_HERE" target="_blank" rel="noopener">Open Map</a>
+              <a class="btn" href="PASTE_3D_TOUR_OR_VIDEO_URL_HERE" target="_blank" rel="noopener">Video / 3D Tour</a>
+            </div>
+          </div>
+
+          <div class="notes">
+            <h3>Noah’s Notes</h3>
+            <p>
+              Why it made the shortlist: [1–2 sentences]. Tradeoffs to be aware of: [1 sentence].
+              Best next step: [e.g., private tour at sunset / second showing with contractor].
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROPERTY 2 -->
+      <section class="card">
+        <div class="cardHead">
+          <div class="titleBlock">
+            <h2>Property Name / “The [Lake / Modern / Estate]”</h2>
+            <p class="addr">456 Example Ave, City, MI 48xxx</p>
+          </div>
+          <div class="price">$X,XXX,XXX</div>
+        </div>
+
+        <div class="gallery">
+          <div class="img big">
+            <img src="https://via.placeholder.com/1200x800?text=Hero+Photo" alt="Property 2 photo 1" />
+          </div>
+          <div class="img small">
+            <img src="https://via.placeholder.com/1200x800?text=Photo+2" alt="Property 2 photo 2" />
+          </div>
+          <div class="img small">
+            <img src="https://via.placeholder.com/1200x800?text=Photo+3" alt="Property 2 photo 3" />
+          </div>
+          <div class="img big">
+            <img src="https://via.placeholder.com/1200x800?text=Photo+4" alt="Property 2 photo 4" />
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="highlights">
+            <h3>Highlights</h3>
+            <ul>
+              <li>Finish level: [custom millwork / stone / lighting / flooring]</li>
+              <li>Outdoor: [pool / terrace / acreage / waterfront]</li>
+              <li>Convenience: [commute / schools / dining / airport access]</li>
+              <li>Upside: [add’l space, guest house potential, etc.]</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn primary" href="PASTE_FULL_LISTING_URL_HERE" target="_blank" rel="noopener">View Full Listing</a>
+              <a class="btn" href="PASTE_GOOGLE_MAPS_URL_HERE" target="_blank" rel="noopener">Open Map</a>
+              <a class="btn" href="PASTE_3D_TOUR_OR_VIDEO_URL_HERE" target="_blank" rel="noopener">Video / 3D Tour</a>
+            </div>
+          </div>
+
+          <div class="notes">
+            <h3>Noah’s Notes</h3>
+            <p>
+              This is the best match if your #1 priority is [privacy/entertaining/waterfront]. I’d focus our attention on
+              [inspection emphasis / HOA items / zoning / renovation scope] early.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Duplicate sections as needed for additional properties -->
+
+    </div>
+
+    <div class="divider"></div>
+
+    <footer>
+      <div>
+        If you want, I can create a “Tour Plan” version next: optimal driving route, showing order, time blocks, and a one-page comparison sheet.
+      </div>
+      <div style="margin-top:10px;">
+        Noah Blank • (Your phone) • (Your email) • (Brokerage / Team)
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Auto-date (client-facing polish)
+    const d = new Date();
+    const opts = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('today').textContent = d.toLocaleDateString(undefined, opts);
+  </script>
+</body>
+</html>
